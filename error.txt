@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/hp2/RoBiSLU_transformer_decoder/Hitesh_icassp_6-main/train.py", line 302, in <module>
+    main()
+    ~~~~^^
+  File "/home/hp2/RoBiSLU_transformer_decoder/Hitesh_icassp_6-main/train.py", line 255, in main
+    for batch in pbar:
+                 ^^^^
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/tqdm/std.py", line 1187, in __iter__
+    for obj in iterable:
+               ^^^^^^^^
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/utils/data/dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/utils/data/dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/_utils.py", line 794, in reraise
+    raise exception
+FileNotFoundError: Caught FileNotFoundError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/utils/data/_utils/worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home/hp2/miniconda3/envs/res-dev/lib/python3.14/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/home/hp2/RoBiSLU_transformer_decoder/Hitesh_icassp_6-main/dataset.py", line 91, in __getitem__
+    path = self._find_audio(ex["audio_file"])
+  File "/home/hp2/RoBiSLU_transformer_decoder/Hitesh_icassp_6-main/dataset.py", line 87, in _find_audio
+    raise FileNotFoundError(f"Could not locate audio file: {fname}")
+FileNotFoundError: Could not locate audio file: audio-1488991285.flac
